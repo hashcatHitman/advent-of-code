@@ -2,22 +2,10 @@
 //
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
+extern crate alloc;
+
+use alloc::collections::btree_map::BTreeMap;
 use core::panic;
-
-const fn get_example_input() -> [u32; 21] {
-    const EXAMPLE_BYTES: &[u8; 63] =
-        include_bytes!("../data/2026/01/example.txt");
-    const ID_WIDTH: usize = find_id_width(EXAMPLE_BYTES);
-
-    #[expect(clippy::expect_used, reason = "Only used in const contexts.")]
-    let chunk_array = *EXAMPLE_BYTES
-        .as_chunks::<ID_WIDTH>()
-        .0
-        .as_array()
-        .expect("only used in const contexts");
-
-    parse_chunks(chunk_array)
-}
 
 const fn get_real_input() -> [u32; 2008] {
     const REAL_BYTES: &[u8; 8032] = include_bytes!("../data/2026/01/input.txt");
@@ -75,10 +63,21 @@ const fn parse_chunks<const ID_WIDTH: usize, const ID_COUNT: usize>(
 }
 
 const REAL_INPUT: [u32; 2008] = get_real_input();
-const EXAMPLE_INPUT: [u32; 21] = get_example_input();
 
 fn part_1<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
-    186_276
+    let mut map: BTreeMap<u32, usize> = BTreeMap::new();
+
+    for identifier in input_array {
+        let _: usize = *map
+            .entry(identifier)
+            .and_modify(|count| *count = count.strict_add(1))
+            .or_insert(1);
+    }
+
+    let mut vec: Vec<_> = map.into_iter().collect();
+    vec.sort_by_key(|pair| pair.1);
+
+    vec.iter().rev().take(3).map(|&(id, _count)| id).product()
 }
 
 fn main() {
@@ -89,11 +88,33 @@ fn main() {
 
 #[cfg(test)]
 mod test {
-    use crate::{EXAMPLE_INPUT, part_1};
+    use crate::{REAL_INPUT, find_id_width, parse_chunks, part_1};
+
+    const fn get_example_input() -> [u32; 21] {
+        const EXAMPLE_BYTES: &[u8; 63] =
+            include_bytes!("../data/2026/01/example.txt");
+        const ID_WIDTH: usize = find_id_width(EXAMPLE_BYTES);
+
+        let chunk_array = *EXAMPLE_BYTES
+            .as_chunks::<ID_WIDTH>()
+            .0
+            .as_array()
+            .expect("only used in const contexts");
+
+        parse_chunks(chunk_array)
+    }
+
+    const EXAMPLE_INPUT: [u32; 21] = get_example_input();
 
     #[test]
     fn part_1_example() {
         let result = part_1(EXAMPLE_INPUT);
         assert_eq!(result, 186_276);
+    }
+
+    #[test]
+    fn part_1_answer() {
+        let result = part_1(REAL_INPUT);
+        assert_eq!(result, 228_101_132);
     }
 }
