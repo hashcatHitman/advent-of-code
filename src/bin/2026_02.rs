@@ -69,6 +69,10 @@ fn part_1(program: &str) -> usize {
     distance
 }
 
+fn part_2(program: &str) -> usize {
+    0
+}
+
 fn main() {
     let result_1 = part_1(REAL_INPUT);
 
@@ -77,7 +81,7 @@ fn main() {
 
 #[cfg(test)]
 mod test {
-    use crate::{REAL_INPUT, part_1};
+    use crate::{REAL_INPUT, part_1, part_2};
 
     const EXAMPLE_INPUT_0: &str =
         include_str!("../data/2026/02/example_0.txt").trim_ascii();
@@ -87,6 +91,14 @@ mod test {
         include_str!("../data/2026/02/example_2.txt").trim_ascii();
     const EXAMPLE_INPUT_3: &str =
         include_str!("../data/2026/02/example_3.txt").trim_ascii();
+    const EXAMPLE_INPUT_4: &str =
+        include_str!("../data/2026/02/example_4.txt").trim_ascii();
+    const EXAMPLE_INPUT_5: &str =
+        include_str!("../data/2026/02/example_5.txt").trim_ascii();
+    const EXAMPLE_INPUT_6: &str =
+        include_str!("../data/2026/02/example_6.txt").trim_ascii();
+    const EXAMPLE_INPUT_7: &str =
+        include_str!("../data/2026/02/example_7.txt").trim_ascii();
 
     #[test]
     fn part_1_example_0() {
@@ -116,5 +128,29 @@ mod test {
     fn part_1_answer() {
         let result = part_1(REAL_INPUT);
         assert_eq!(result, 3714);
+    }
+
+    #[test]
+    fn part_2_example_4() {
+        let result = part_2(EXAMPLE_INPUT_4);
+        assert_eq!(result, 32);
+    }
+
+    #[test]
+    fn part_2_example_5() {
+        let result = part_2(EXAMPLE_INPUT_5);
+        assert_eq!(result, 33);
+    }
+
+    #[test]
+    fn part_2_example_6() {
+        let result = part_2(EXAMPLE_INPUT_6);
+        assert_eq!(result, 55);
+    }
+
+    #[test]
+    fn part_2_example_7() {
+        let result = part_2(EXAMPLE_INPUT_7);
+        assert_eq!(result, 103);
     }
 }
