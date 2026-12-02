@@ -105,8 +105,8 @@ meta_variable_misuse = "warn"
 missing_copy_implementations = "warn"
 missing_debug_implementations = "warn"
 
-# Documentation is good to have
-missing_docs = "warn"
+# I find this annoying.
+missing_docs = "allow"
 
 # Adds overhead. Is it worth it?
 multiple_supertrait_upcastable = "warn" # unstable; #150833
@@ -174,6 +174,12 @@ must_use_candidate = "allow"
 
 # I find this annoying.
 redundant_pub_crate = "allow"
+
+# I find this annoying.
+missing_docs_in_private_items = "allow"
+
+# I find this annoying.
+missing_panics_doc = "allow"
 
 # Restrictions
 
@@ -307,9 +313,6 @@ missing_assert_message = "warn"
 
 # Removes bounds checks
 missing_asserts_for_indexing = "warn"
-
-# Document everything
-missing_docs_in_private_items = "warn"
 
 # Confusing!
 mixed_read_write_in_expression = "warn"
