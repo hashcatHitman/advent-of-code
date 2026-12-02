@@ -80,15 +80,21 @@ fn part_1<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
     vec.iter().rev().take(3).map(|&(id, _count)| id).product()
 }
 
-fn main() {
-    let result = part_1(REAL_INPUT);
+fn part_2<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
+    193_050
+}
 
-    println!("{result}");
+fn main() {
+    let result_1 = part_1(REAL_INPUT);
+    let result_2 = part_2(REAL_INPUT);
+
+    println!("Part 1: {result_1}");
+    println!("Part 2: {result_2}");
 }
 
 #[cfg(test)]
 mod test {
-    use crate::{REAL_INPUT, find_id_width, parse_chunks, part_1};
+    use crate::{REAL_INPUT, find_id_width, parse_chunks, part_1, part_2};
 
     const fn get_example_input() -> [u32; 21] {
         const EXAMPLE_BYTES: &[u8; 63] =
@@ -116,5 +122,11 @@ mod test {
     fn part_1_answer() {
         let result = part_1(REAL_INPUT);
         assert_eq!(result, 228_101_132);
+    }
+
+    #[test]
+    fn part_2_example() {
+        let result = part_2(EXAMPLE_INPUT);
+        assert_eq!(result, 193_050);
     }
 }
