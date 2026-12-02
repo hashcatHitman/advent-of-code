@@ -64,7 +64,7 @@ const fn parse_chunks<const ID_WIDTH: usize, const ID_COUNT: usize>(
 
 const REAL_INPUT: [u32; 2008] = get_real_input();
 
-fn part_1<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
+fn histogram<const LEN: usize>(input_array: [u32; LEN]) -> Vec<(u32, usize)> {
     let mut map: BTreeMap<u32, usize> = BTreeMap::new();
 
     for identifier in input_array {
@@ -75,13 +75,27 @@ fn part_1<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
     }
 
     let mut vec: Vec<_> = map.into_iter().collect();
-    vec.sort_by_key(|pair| pair.1);
+    vec.sort_by_key(|&(_id, count)| count);
+    vec
+}
 
-    vec.iter().rev().take(3).map(|&(id, _count)| id).product()
+fn part_1<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
+    let vec = histogram(input_array);
+
+    vec.iter()
+        .rev()
+        .take(3)
+        .map(|&(id, _count)| id)
+        .fold(1, |acc, id| acc.strict_mul(id))
 }
 
 fn part_2<const LEN: usize>(input_array: [u32; LEN]) -> u32 {
-    193_050
+    let vec = histogram(input_array);
+
+    vec.iter()
+        .take(3)
+        .map(|&(id, _count)| id)
+        .fold(1, |acc, id| acc.strict_mul(id))
 }
 
 fn main() {
@@ -128,5 +142,11 @@ mod test {
     fn part_2_example() {
         let result = part_2(EXAMPLE_INPUT);
         assert_eq!(result, 193_050);
+    }
+
+    #[test]
+    fn part_2_answer() {
+        let result = part_2(REAL_INPUT);
+        assert_eq!(result, 82_294_380);
     }
 }
